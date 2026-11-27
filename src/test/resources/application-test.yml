@@ -1,0 +1,16 @@
+# API keys for tests are registered in IntegrationTest, which hashes them at runtime.
+relay:
+  rate-limit:
+    # A big burst so ordinary tests never hit the limit; a slow refill so the rate limit test is
+    # not flaky (one request per 200 ms).
+    requests-per-second: 5
+    burst: 10000
+  delivery:
+    max-attempts: 3
+    concurrency: 4
+    timeout: 2s
+    poll-interval: 50ms
+    lease: 30s
+    retry-base-delay: 20ms
+    retry-max-delay: 100ms
+    allow-local-destinations: true # the test receiver listens on 127.0.0.1

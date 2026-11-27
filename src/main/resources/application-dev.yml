@@ -1,0 +1,10 @@
+# Local development: fast retries, and delivery to localhost allowed.
+# The API key is generated fresh on every start by DevWebhookRelay (mvn spring-boot:test-run)
+# and printed in the log, so no usable key is ever stored in the repository.
+relay:
+  delivery:
+    max-attempts: 5
+    poll-interval: 200ms
+    retry-base-delay: 2s
+    retry-max-delay: 20s
+    allow-local-destinations: true

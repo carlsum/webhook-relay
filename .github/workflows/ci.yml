@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      # Builds and tests the React dashboard (Node.js is downloaded by Maven) and the Spring Boot
+      # app (tests run against an embedded PostgreSQL), then packages both into one jar.
+      - name: Build and test
+        run: mvn -B -ntp verify
